@@ -1567,7 +1567,7 @@
                                   </g>
                                   <text x="340" y="326" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#9a9a9a">Mature eggs frozen</text>
                               </svg>
-                              <p class="est-note">Estimated cumulative chance of at least one live birth, by the number of mature eggs frozen. Whiskers show the 95% confidence interval, which is why a small dip between groups is normal in a real cohort. Source: Cobo A et al., Reproductive BioMedicine Online, 2025 (n = 2,891, IVIRMA Spain and NYU Langone). For an estimate that also uses your AMH and antral follicle count, try the <a href="egg-freezing-calculator.html">full calculator</a>.</p>
+                              <p class="est-note">Estimated cumulative chance of at least one live birth, by the number of mature eggs frozen. Whiskers show the 95% confidence interval, which is why a small dip between groups is normal in a real cohort. Source: Cobo A et al., Reproductive BioMedicine Online, 2025 (n = 2,891, IVIRMA Spain and NYU Langone). No bar is shown for 1 to 9 eggs under 35. All age and egg number groups are in the <a href="egg-freezing-calculator.html">egg freezing calculator</a>.</p>
                           </div>
             </div></div>
           </div>
@@ -1976,7 +1976,7 @@
         // Cumulative live birth rate (%) by eggs frozen and age band, with 95% CI.
         // Source: Cobo A et al., Reproductive BioMedicine Online, 2025 (n=2,891).
         var DATA = {
-            'under35': [[28.0,19.5,37.8],[43.5,35.4,52.0],[77.4,65.0,87.1],[84.4,70.5,93.5]],
+            'under35': [null,[43.5,35.4,52.0],[77.4,65.0,87.1],[84.4,70.5,93.5]],
             '35-37':   [[37.0,32.6,41.6],[47.4,42.3,52.5],[53.3,45.0,61.5],[72.6,63.9,80.2]],
             '38-40':   [[19.2,15.9,22.8],[41.4,35.7,47.2],[40.6,32.4,49.1],[56.5,45.3,67.2]],
             'over40':  [[5.3,2.5,9.8],[25.0,16.4,35.4],[32.1,15.9,52.4],[26.7,12.3,45.9]]
@@ -2018,6 +2018,12 @@
         }
 
         function animate(target) {
+            // A null group has no bar on this chart
+            target = target.map(function (a, i) {
+                var on = !!a;
+                [els[i].rect, els[i].wsk, els[i].capHi, els[i].capLo, els[i].val].forEach(function (n) { n.style.display = on ? '' : 'none'; });
+                return a || [0, 0, 0];
+            });
             var from = shown.map(function (a) { return a.slice(); });
             var t0 = null, dur = 650;
             function step(ts) {
