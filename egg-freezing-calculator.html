@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G2QTG24S5D"></script>
@@ -17,9 +17,78 @@
   </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Egg Freezing – What Are My Chances? | A/Prof Yuval Fouks</title>
-    <meta name="description" content="An interactive estimate of the chance of a future live birth from frozen eggs, by age at freezing and number of mature eggs, drawn from published studies. General information only.">
+    <title>Egg Freezing Calculator by Age and Egg Number | A/Prof Yuval Fouks</title>
+    <meta name="description" content="Egg freezing calculator: estimate the chance of a live birth from frozen eggs, by age at freezing and number of mature eggs, using published results. General information only.">
     <link rel="canonical" href="https://drfouks.com/egg-freezing-calculator.html">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "@id": "https://drfouks.com/egg-freezing-calculator.html#webpage",
+  "url": "https://drfouks.com/egg-freezing-calculator.html",
+  "name": "Egg freezing calculator",
+  "description": "Egg freezing calculator: estimate the chance of a live birth from frozen eggs, by age at freezing and number of mature eggs, using published results. General information only.",
+  "inLanguage": "en-AU",
+  "isPartOf": {
+    "@id": "https://drfouks.com/#website"
+  },
+  "author": {
+    "@id": "https://drfouks.com/#person"
+  },
+  "audience": {
+    "@type": "Patient"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://drfouks.com/egg-freezing-calculator.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I use this calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose your age at the time of freezing, not your age now if you have already frozen eggs. Then set the number of mature eggs you have stored, or a number you want to explore. Mature eggs are usually fewer than the total collected, because not every egg can be frozen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from the Brigham and other calculators?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Brigham and Women's Hospital tool is a prediction model. It was built from IVF patients and assumptions about how eggs survive and develop, not from people who came back to use frozen eggs. This page shows results from people who did come back. The two approaches can give different answers, and neither can predict what will happen for you. For an independent Australian estimate, you can also use the calculator on the YourIVFSuccess website, developed by UNSW."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the figure for 10 to 14 eggs sometimes lower than for 1 to 9?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the under 35 group the two figures are close and their ranges overlap. This is most likely chance, because the groups are small. It does not mean that having fewer eggs is better."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many eggs will one cycle give me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It varies a lot. Your age, AMH, antral follicle count and response to the medicines all matter, and this calculator does not include them. An assessment before you start can give you a realistic range."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does freezing eggs guarantee a baby later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Some eggs do not survive warming, fertilise or develop into an embryo, and some transfers do not lead to a pregnancy. Many people who freeze eggs also never use them."
+      }
+    }
+  ]
+}
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
@@ -465,6 +534,18 @@
             .action-buttons { flex-direction: column; }
             .comparison-table { font-size: 0.75rem; }
         }
+        .guide { margin-top: 2.5rem; background: rgba(255,255,255,0.6); border-radius: 16px; padding: 2rem; }
+        .guide h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.7rem; margin: 0 0 0.8rem; }
+        .guide h2:not(:first-child) { margin-top: 1.8rem; }
+        .guide p { margin-bottom: 0.9rem; font-size: 0.95rem; }
+        .guide a { color: #7a6245; }
+        .guide-q { border-top: 1px solid rgba(139,115,85,0.2); padding: 0.9rem 0; }
+        .guide-q summary { cursor: pointer; }
+        .guide-q h3 { display: inline; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.2rem; }
+        .guide-q p { margin: 0.7rem 0 0; }
+        .guide-links { margin-top: 1.4rem; }
+        .guide-note { font-size: 0.8rem; color: #5a5a5a; }
+        @media (max-width: 600px) { .guide { padding: 1.4rem; } }
     </style>
 </head>
 <body>
@@ -482,13 +563,13 @@
 
     <div class="main-container">
         <div class="tool-header">
-            <span class="badge">Egg Freezing Calculator</span>
-            <h1>What Are My Chances?</h1>
-            <p class="subtitle">Estimate your likelihood of having a baby from frozen eggs based on your age and number of eggs stored</p>
+            <span class="badge">What are my chances?</span>
+            <h1>Egg freezing calculator</h1>
+            <p class="subtitle">See the published chance of a live birth from frozen eggs, by age at freezing and number of mature eggs stored. It gives a guide for groups of people, not a prediction for you.</p>
         </div>
 
         <div class="info-box">
-            <strong>Based on real outcomes:</strong> This calculator uses data from nearly 3,000 patients at world-leading fertility centers, published in RBMO 2025 (Cobo et al.) and JAMA Network Open 2023 (Fouks et al.).
+            <strong>Where the numbers come from:</strong> results from nearly 3,000 patients who returned to use their frozen eggs at fertility centres in Spain and New York, published in 2025 (Cobo et al.).
         </div>
 
         <div class="calculator-card">
@@ -504,7 +585,7 @@
 
             <div class="input-group">
                 <label class="input-label">Number of mature eggs (MII) frozen</label>
-                <p class="input-sublabel">Move the slider or enter a number</p>
+                <p class="input-sublabel">Move the slider to choose a number</p>
                 <div class="slider-container">
                     <div class="slider-value"><span id="eggCount">10</span> <span>eggs</span></div>
                     <input type="range" class="egg-slider" id="eggSlider" min="1" max="30" value="10">
@@ -517,7 +598,7 @@
                 </div>
             </div>
 
-            <button class="calculate-btn" id="calculateBtn" disabled>Calculate My Chances</button>
+            <button class="calculate-btn" id="calculateBtn" disabled>Show the estimate</button>
         </div>
 
         <div class="results-card" id="resultsCard">
@@ -537,7 +618,7 @@
                 <ul>
                     <li>These are <strong>real outcomes</strong> from patients who returned to use their eggs</li>
                     <li>More eggs = higher chances, but <strong>no number guarantees success</strong></li>
-                    <li>Freezing eggs younger gives better results even with fewer eggs</li>
+                    <li>Age at freezing matters as well as the number of eggs</li>
                     <li>Your individual results may vary based on egg quality and other factors</li>
                 </ul>
             </div>
@@ -590,7 +671,7 @@
             <div class="data-source">
                 <strong>Sources:</strong><br>
                 Cobo A et al. Is planned oocyte cryopreservation delivering? RBMO 2025;50(4):104794. (n=2,891 patients, IVIRMA Spain & NYU Langone)<br>
-                Fouks Y et al. Utilization of Cryopreserved Oocytes in Patients With Poor Ovarian Response After Planned Oocyte Cryopreservation. JAMA Netw Open 2023;6(12):e2349722.
+                Fouks Y et al. Utilization of Cryopreserved Oocytes in Patients With Poor Ovarian Response After Planned Oocyte Cryopreservation. JAMA Netw Open 2024;7(1):e2349722.
             </div>
 
             <div class="action-buttons">
@@ -598,6 +679,21 @@
                 <button class="action-btn secondary" onclick="resetCalculator()">Calculate Again</button>
             </div>
         </div>
+
+        <section class="guide" aria-labelledby="guide-h">
+            <h2 id="guide-h">Reading your result</h2>
+            <p>The percentage is the share of people in a similar age and egg number group who had at least one live birth after returning to use their eggs. The confidence interval shows how uncertain the figure is. A wide range means the group was small.</p>
+            <p>The calculator does not know your AMH, medical history, sperm results or how many of your eggs will be mature. Those are the things a consultation adds.</p>
+            <h2>Questions about the calculator</h2>
+            <details class="guide-q"><summary><h3>How do I use this calculator?</h3></summary><p>Choose your age at the time of freezing, not your age now if you have already frozen eggs. Then set the number of mature eggs you have stored, or a number you want to explore. Mature eggs are usually fewer than the total collected, because not every egg can be frozen.</p></details>
+            <details class="guide-q"><summary><h3>How is this different from the Brigham and other calculators?</h3></summary><p>The Brigham and Women's Hospital tool is a prediction model. It was built from IVF patients and assumptions about how eggs survive and develop, not from people who came back to use frozen eggs. This page shows results from people who did come back. The two approaches can give different answers, and neither can predict what will happen for you.</p><p>For an independent Australian estimate, you can also use the calculator on the <a href="https://yourivfsuccess.com.au/" target="_blank" rel="noopener">YourIVFSuccess website</a>, developed by UNSW.</p></details>
+            <details class="guide-q"><summary><h3>Why is the figure for 10 to 14 eggs sometimes lower than for 1 to 9?</h3></summary><p>In the under 35 group the two figures are close and their ranges overlap. This is most likely chance, because the groups are small. It does not mean that having fewer eggs is better.</p></details>
+            <details class="guide-q"><summary><h3>How many eggs will one cycle give me?</h3></summary><p>It varies a lot. Your age, AMH, antral follicle count and response to the medicines all matter, and this calculator does not include them. An assessment before you start can give you a realistic range.</p></details>
+            <details class="guide-q"><summary><h3>Does freezing eggs guarantee a baby later?</h3></summary><p>No. Some eggs do not survive warming, fertilise or develop into an embryo, and some transfers do not lead to a pregnancy. Many people who freeze eggs also never use them.</p></details>
+            <p class="guide-links">Related: <a href="egg-freezing-melbourne.html">egg freezing in Melbourne</a> | <a href="fertility-questions.html#how-many-eggs">how many eggs should I freeze?</a> | <a href="low-amh-melbourne.html">what a low AMH result means</a> | <a href="poor-ovarian-response-ivf.html">only a few eggs were collected</a></p>
+            <p class="guide-contact">To talk through your own situation, call <a href="tel:+61390211238">03 9021 1238</a> or <a href="index.html#contact">request a consultation</a>. A request is not a confirmed appointment.</p>
+            <p class="guide-note">This page is general information and not individual medical advice. The figures are published results from other centres, not outcomes from Dr Fouks's practice.</p>
+        </section>
     </div>
 
     <script>
@@ -681,16 +777,16 @@
 
             if (result.rate >= 50) {
                 context.classList.add('good');
-                title.textContent = '✓ Good chances';
-                text.textContent = `With ${eggs} eggs frozen at your age, you have a good chance of achieving a live birth. These are encouraging numbers, though remember that individual outcomes can vary.`;
+                title.textContent = 'What this means';
+                text.textContent = `In this age and egg number group, more than half of the people who returned to use their eggs had a live birth. Others did not, so this is not a guarantee.`;
             } else if (result.rate >= 30) {
                 context.classList.add('moderate');
-                title.textContent = '◐ Moderate chances';
-                text.textContent = `With ${eggs} eggs frozen at your age, you have a reasonable chance of success. Consider whether freezing additional eggs might improve your odds.`;
+                title.textContent = 'What this means';
+                text.textContent = `In this age and egg number group, about a third to a half of the people who returned to use their eggs had a live birth. A consultation can help you understand what that means in your situation.`;
             } else {
                 context.classList.add('low');
-                title.textContent = '⚠ Lower chances';
-                text.textContent = `With ${eggs} eggs frozen at your age, success rates are lower. A consultation can help you understand your options and whether additional cycles might help.`;
+                title.textContent = 'What this means';
+                text.textContent = `In this age and egg number group, fewer than a third of the people who returned to use their eggs had a live birth. A consultation can help you talk through your options, including not freezing eggs.`;
             }
 
             // Highlight current row in table
