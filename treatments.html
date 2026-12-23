@@ -185,7 +185,7 @@
         /* Back to Top */
         .back-to-top {
             position: fixed;
-            bottom: 2rem;
+            bottom: 190px;
             right: 2rem;
             width: 50px;
             height: 50px;
@@ -352,11 +352,13 @@
             background: rgba(0, 0, 0, 0.3);
             z-index: 998;
             opacity: 0;
+            pointer-events: none;
             transition: opacity 0.3s;
         }
 
         .menu-backdrop.active {
             opacity: 1;
+            pointer-events: auto;
         }
 
         /* Mobile Responsive */
@@ -725,5 +727,6 @@
     }, { passive: true });
   })();
   </script>
+    <script src="/melodai-launcher.js" defer></script>
 </body>
 </html>

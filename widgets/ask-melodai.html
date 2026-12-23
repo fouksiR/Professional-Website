@@ -542,6 +542,10 @@ async function ask(text){
     if(strength){try{var _sb=renderStrength(strength); if(_sb) card.appendChild(_sb);}catch(e){}}
     if(!crisis){
       autoCharts(message,text2).forEach(function(k){ if(charts.indexOf(k)<0) charts.push(k); });
+      // Sperm questions: drop the general "causes" chart unless the person asks how common something is.
+      if(/sperm|semen|azoosperm|oligo|male (factor|infertil)|varicocele|testic/i.test(message)&&!/how common|how many|statistic|percent|proportion/i.test(message))
+        charts=charts.filter(function(k){return k!=='causes';});
+      if(/sperm|semen|\bmale\b/i.test(message)&&!/egg/i.test(message)) charts=charts.filter(function(k){return k!=='egg_freezing_stats';});
       charts=charts.slice(0,3);
     } else { charts=[]; }
     charts.forEach(function(k){try{var el=renderChartKey(k); if(el) card.appendChild(el);}catch(e){}});
